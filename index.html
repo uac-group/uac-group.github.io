@@ -2,17 +2,18 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>UAC</title>
 <style>
-  html,body{margin:0;height:100%;background:#000;}
+  html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;}
   body{display:flex;align-items:center;justify-content:center;}
-  pre{color:#e33;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.05;margin:0;
-       font-size:min(1.614vw,2.137vh);}
+  pre{color:#e33;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+       line-height:1.05;margin:0;padding:0;white-space:pre;
+       font-size:min(1.5vw,2vh);transform-origin:center center;}
 </style>
 </head>
 <body>
-<pre>                                           ###########
+<pre id="logo">                                           ###########
                                           #           ##
                                         ##   #######   ##
                                        ##   ##########   #
@@ -53,5 +54,20 @@
                                  ################################
                                   ##############################
                                    ########            ########</pre>
+<script>
+(function(){
+  var el=document.getElementById('logo');
+  function fit(){
+    el.style.transform='none';
+    var w=el.scrollWidth, h=el.scrollHeight;
+    if(!w||!h) return;
+    var s=Math.min(window.innerWidth*0.94/w, window.innerHeight*0.94/h);
+    el.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,50);});
+  fit();
+})();
+</script>
 </body>
 </html>
