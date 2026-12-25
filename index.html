@@ -7,12 +7,15 @@
 <style>
   html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;}
   body{display:flex;align-items:center;justify-content:center;}
-  pre{color:#e33;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  img#gif{max-width:94vw;max-height:94vh;display:block;}
+  pre{display:none;color:#e33;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
        line-height:1.05;margin:0;padding:0;white-space:pre;
        font-size:min(1.5vw,2vh);transform-origin:center center;}
 </style>
 </head>
 <body>
+<img id="gif" src="uac-logo-ascii-olive-shine.gif" alt="UAC" onerror="this.style.display='none';document.getElementById('logo').style.display='block';fitLogo();">
+<noscript><style>img#gif{display:none;}pre#logo{display:block;}</style></noscript>
 <pre id="logo">                                           ###########
                                           #           ##
                                         ##   #######   ##
@@ -57,7 +60,7 @@
 <script>
 (function(){
   var el=document.getElementById('logo');
-  function fit(){
+  window.fitLogo=function fit(){
     el.style.transform='none';
     var w=el.scrollWidth, h=el.scrollHeight;
     if(!w||!h) return;
@@ -67,6 +70,8 @@
   window.addEventListener('resize',fit);
   window.addEventListener('orientationchange',function(){setTimeout(fit,50);});
   fit();
+  var img=document.getElementById('gif');
+  setTimeout(function(){ if(img && (!img.complete || img.naturalWidth===0)){ img.style.display='none'; el.style.display='block'; fit(); } },1500);
 })();
 </script>
 </body>
